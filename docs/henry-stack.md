@@ -4,9 +4,11 @@ A personal workflow for turning an unclear idea into a task an agent can actuall
 
 ## 1. Learn just enough to choose
 
-If you can't name the problem, borrow [Lauren Tan's Reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md). Ask for **at most three terms that change a decision**. For each: tell me what it means, what I'd do differently, and show me one primary source that uses it that way. If two terms could fit, give me an example that tells them apart. Skip this step if the task is already clear.
+For inspiration, see [Lauren Tan’s original list of twelve examples](https://x.com/poteto/status/2128224903812006072). If you can't name the problem, borrow [Lauren Tan's Reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md). Ask for **at most three terms that change a decision**. For each: tell me what it means, what I'd do differently, and show me one primary source that uses it that way. If two terms could fit, give me an example that tells them apart. Skip this step if the task is already clear.
 
 Keep terms you want to remember in your private vault, with an example from your own work and a question you can answer later without looking. Use [Matt Pocock's Teach](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) for subjects worth several sessions. Personal learning notes aren't agent instructions.
+
+**Example vocabulary card: idempotency.** Reapplying the same operation leaves the final state unchanged. In an installer, running the same command twice should still leave one correct link per skill and per agent. That's different from collision detection: rejecting two distinct folders that would claim the same link. **Check yourself:** Which property stops a second run changing a working install, and which check stops two folders from competing for one name?
 
 ## 2. Specify in the language the repo uses
 
@@ -30,3 +32,18 @@ Instead of “summarize these handoffs,” try:
 Try the original and sharper requests on the same examples with the same model and settings. Score missing or duplicate IDs, wrong links, and human cleanup time. Then compare with a simple script on fresh cases before choosing a model. A wrong link is worse than a flagged uncertainty.
 
 Keep it manual until it reliably beats the simpler baseline on cases it hasn't seen. Only then consider an opt-in, read-only Gas City formula in one pilot rig. No automatic filing, changes to the main build workflow, or paid calls without approval.
+
+
+### One rule moved out of prose
+
+The installer flattens categories into a single directory per agent. Two skills
+with the same folder name would target the same link, so the installer now rejects
+the collision before changing either directory. The regression test uses temporary
+homes; it checks both a rejected collision and a successful repeat install:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+This is a narrow example of enforcing a rule in code. It is not evidence that any
+existing agent instructions can be deleted.
