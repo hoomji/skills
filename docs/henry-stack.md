@@ -4,7 +4,7 @@ A personal workflow for turning an unclear idea into a task an agent can actuall
 
 ## 1. Learn just enough to choose
 
-For inspiration, see [Lauren Tan’s original list of twelve examples](https://x.com/poteto/status/2128224903812006072). If you can't name the problem, borrow [Lauren Tan's Reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md). Ask for **at most three terms that change a decision**. For each: tell me what it means, what I'd do differently, and show me one primary source that uses it that way. If two terms could fit, give me an example that tells them apart. Skip this step if the task is already clear.
+For inspiration, browse the [engineering vocabulary reference](references/engineering-vocabulary.md), adapted from Lauren Tan’s list. If you can't name the problem, borrow [Lauren Tan's Reframe](https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md). Ask for **at most three terms that change a decision**. For each: tell me what it means, what I'd do differently, and show me one primary source that uses it that way. If two terms could fit, give me an example that tells them apart. Skip this step if the task is already clear.
 
 Keep terms you want to remember in your private vault, with an example from your own work and a question you can answer later without looking. Use [Matt Pocock's Teach](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) for subjects worth several sessions. Personal learning notes aren't agent instructions.
 
