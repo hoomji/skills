@@ -57,5 +57,19 @@ Time-box the prototype to an hour. Keep exploring only if it saves time without
 adding misses or invented changes. Treat the small sample as a pilot, not proof
 that it works for every project.
 
+## More examples
+
+- **Less data on first load.** `/be-delusional can the thread view load 80% fewer bytes?`
+  Compare baseline and candidate on the same small, busy, and long fixtures.
+  Record total and worst-case bytes; replay initial open and expanding details
+  with the same checks. Don't count moving the same bytes to another request on
+  the initial path as a win. Adapted from [Theo's T3 Code experiment](https://www.youtube.com/watch?v=DkNUoPbqdQ4&t=481s)
+  and [Philipp Schmid's benchmark-first template](https://x.com/_philschmid/status/2128516609539231818).
+- **Remove code without removing behavior.** `/be-delusional cut the duplication behind one user flow in half`
+  Pick one flow and identify which branches do the same work. Preserve existing
+  regression tests and compare recordings of the affected paths before and after.
+  Keep the smallest useful consolidation; report the shortfall rather than
+  deleting working behavior to hit a count. Adapted from [Iheanyi Ekechukwu's experiment](https://teapaw.org/kwuchu/status/2127211762265321517).
+
 Inspired by [Lauren Tan's stretch-goal post](https://x.com/poteto/status/2126754224843473374)
 and [her follow-up on empirical evidence](https://x.com/poteto/status/2127183911050690606).
