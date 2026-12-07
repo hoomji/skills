@@ -35,7 +35,7 @@ Category folders under `skills/`:
 | `review/` | PR review, stacking, and rescoping workflows. |
 | `prompting/` | Sharpening prompts and standing up recurring routines. |
 | `performance/` | Making a user journey faster: baseline, the measure/ship/judge loop, and the ratchet that holds the win. |
-| `planning/` | Deciding what a plan is for before work is dispatched: the 80/20 cut and its close-out line. |
+| `planning/` | Deciding what a plan is for before work is dispatched: the 80/20 cut and its close-out line, and the properties its checks must hold. |
 | `lateral-thinking/` | Ideation techniques (SCAMPER, six hats, provocation, etc.) for stress-testing ideas. |
 | `projects/` | Skills tied to one tool or project rather than a general workflow. |
 | `verification/` | Proving a change works on the real artifact: a project-local verify skill and its feature map, its maintenance pass, a decision trail, blast radius, and the verification principles (from pstack, MIT). |
@@ -151,6 +151,7 @@ flow audit that produced these is [`docs/assessments/2026-09-24-hill-climbing-fl
 | Skill | Description |
 |---|---|
 | [vital-few](skills/planning/vital-few/SKILL.md) | Cut a plan to its vital few, the stories that carry most of its outcome, and park the rest behind a close-out line. |
+| [naming-the-property](skills/planning/naming-the-property/SKILL.md) | Name the property a piece of work must hold (from the engineering vocabulary) and turn it into a check placed where the work is judged. |
 
 ### verification/
 

@@ -35,4 +35,4 @@ Further reading: [React on optimistic updates](https://react.dev/reference/react
 
 ## Adding more terms
 
-Add a term after it helps you make a decision or write a better check. Keep the entry to the term, one plain definition, one concrete ask, and a source when useful. Keep repo-specific definitions in that repo’s glossary and personal learning notes in your vault. Don't add this page to root agent instructions or load it by default.
+Add a term after it helps you make a decision or write a better check. Keep the entry to the term, one plain definition, one concrete ask, and a source when useful. Keep repo-specific definitions in that repo’s glossary and personal learning notes in your vault. Agents reach this page through the [naming-the-property](../../skills/planning/naming-the-property/SKILL.md) skill, which picks at most three terms that change a decision and turns each into a check; that skill's table is where a new term's signal and check shape go. Root agent instructions point to the skill by need, never to this page.

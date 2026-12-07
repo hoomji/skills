@@ -1,6 +1,6 @@
 # Henry Stack: Learn → Specify → Verify
 
-A personal workflow for turning an unclear idea into a task an agent can actually verify. Start with one real task. This playbook adds no installed skills, automation, or Gas City configuration.
+A personal workflow for turning an unclear idea into a task an agent can actually verify. Start with one real task. Agents reach steps 1 and 3 through one on-demand skill, [naming-the-property](../skills/planning/naming-the-property/SKILL.md), which turns a term into a check placed where the work is judged; nothing loads the vocabulary by default.
 
 ## 1. Learn just enough to choose
 
