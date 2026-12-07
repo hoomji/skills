@@ -70,25 +70,15 @@ that it works for every project.
   regression tests and compare recordings of the affected paths before and after.
   Keep the smallest useful consolidation; report the shortfall rather than
   deleting working behavior to hit a count. Adapted from [Iheanyi Ekechukwu's experiment](https://teapaw.org/kwuchu/status/2127211762265321517).
-- **Make old bugs mechanically detectable.** `/be-delusional turn every past task-ordering bug in this workflow into a property test`
-  State the hidden rules first: prerequisites precede dependents, equal-priority
-  tasks keep their existing tie-break, and cycles are still reported. Generate
-  fixture variants and show at least one old failure reproduced before the fix
-  and passing after it. Report which historical bugs the properties do not
-  cover. Adapted from [Iheanyi's property-test follow-up](https://xitter.gq/kwuchu/status/2127462388270260241)
-  and [Lauren's reply](https://xitter.gq/poteto/status/2127463815721660475).
-- **Make the slow path twice as fast.** `/be-delusional halve the time to reopen an existing mobile thread after sleep`
-  Time from resume to the thread being usable, not from a cold launch. Run
-  repeated baseline and candidate measurements on the same device, fixtures,
-  and connection. Report median and slow runs, and confirm all expected
-  messages and controls are available. Adapted from [Theo's mobile experiment](https://x.com/theo/status/2128344768203927826)
-  and [Lauren's reply](https://zamantika.com/en/poteto/status/2128348851925123538).
-- **Turn real agent sessions into a better workflow.** `/be-delusional halve the manual corrections needed for this repeated handoff`
-  Read a few approved, redacted sessions to find one recurring failure. Compare
-  the current workflow with one change on fresh examples. Count corrections and
-  missed requirements; preserve required human decisions. This is a new
-  adaptation inspired by [Ben Davis's walkthrough of real agent sessions](https://x.com/davis7/status/2128710033798214020),
-  not a prompt or measured result from his post.
+
+## Three examples from Lauren Tan's original post
+
+- “make this 100x faster”
+- “delete half the codebase without breaking anything”
+- “turn every bug we've ever fixed into a property test”
+
+These are starting asks, not proof of success. Use the brief template above to
+add a baseline, what must not regress, and a way to verify the result.
 
 Inspired by [Lauren Tan's stretch-goal post](https://x.com/poteto/status/2126754224843473374)
 and [her follow-up on empirical evidence](https://x.com/poteto/status/2127183911050690606).
