@@ -30,6 +30,7 @@ KNOWN_KEYS = {"description", "formula", "exec", "trigger", "gate", "interval", "
               "check_timeout", "on", "pool", "timeout", "idempotent", "no_work_gate",
               "reserved_dispatch", "requires_backend", "enabled", "scope", "env", "tz"}
 INTERPRETERS = {"python3", "python", "bash", "sh", "/usr/bin/python3", "/bin/bash", "/bin/sh", "/usr/bin/env"}
+SHELL_BUILTINS = {"cd", "export", "unset", "set", "source", ".", ":", "ulimit", "umask", "trap", "wait"}
 # City-relative paths a comment may name. .gc/runtime state is not a reference.
 REF_RE = re.compile(r"(?<![\w/.$-])((?:orders|dispatch|docs|hooks|formulas|agents)/[\w./-]*\w\.(?:sh|py|md|toml|jsonl|json|tsv|txt|mjs))(?![\w.])")
 UTC_CLAIM_RE = re.compile(r"\b(\d{1,2}):(\d{2}) ?Z\b")
@@ -135,7 +136,7 @@ class City:
                 toks.pop(0)
             if not toks:
                 continue
-            if toks[0] == "cd":
+            if toks[0] in SHELL_BUILTINS:  # gc runs exec through a shell: no PATH entry to find
                 continue
             if toks[0] in INTERPRETERS:
                 rest = [t for t in toks[1:] if not t.startswith("-") and not re.match(r"^\w+=", t)]

@@ -65,6 +65,18 @@ def cadence_verdicts(city):
     return set(re.findall(r'record\("([A-Z-]+)"', src)) | LEGACY_VERDICTS
 
 
+def promo_states(city):
+    """Every state promotion.sh can write to promotion.tsv (its `summary X` and `die "..." X` calls) plus
+    the listed ones, so a state the writer gains (CHECKS-PENDING, 2026-12-02) needs no doctor edit."""
+    try:
+        src = (city / "dispatch/promotion.sh").read_text()
+    except OSError:
+        src = ""
+    found = set(re.findall(r'\bsummary ([A-Z][A-Z-]+)\b', src))
+    found |= set(re.findall(r'\bdie .*" ([A-Z][A-Z-]+)(?: \d+)?\s*$', src, re.M))
+    return found | PROMO_STATES
+
+
 def written_by_script(city, tok):
     """True when a dispatch/ script names the path: an absent ledger then only means no row yet."""
     for p in sorted((city / "dispatch").glob("*.py")) + sorted((city / "dispatch").glob("*.sh")):
@@ -281,9 +293,10 @@ def doctor(city):
             f.append(f"order-stale {ORDER} last ran {ts} ({a} min ago, want <= {ORDER_MAX_MIN})")
 
     verdicts = cadence_verdicts(city)
+    states = promo_states(city)
     for rel, n, check, cols in (
         ("dispatch/ledgers/promotion.tsv", 6,
-         lambda r: ISO.match(r[0]) and r[1] in PROMO_STATES and (r[2] == "-" or r[2].isdigit()) and (r[3] == "-" or HEX40.match(r[3])),
+         lambda r: ISO.match(r[0]) and r[1] in states and (r[2] == "-" or r[2].isdigit()) and (r[3] == "-" or HEX40.match(r[3])),
          "ts state pr sha branch preflight"),
         (".gc/runtime/wall-ci/promotion-cadence.tsv", 5,
          lambda r: ISO.match(r[0]) and r[1] in verdicts and (r[2] == "-" or HEX40.match(r[2])) and (r[3] == "-" or r[3].isdigit()),

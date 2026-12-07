@@ -60,6 +60,30 @@ class CadenceVerdicts(unittest.TestCase):
         self.assertFalse(tp.written_by_script(city, "dispatch/ledgers/nobody-writes.tsv"))
 
 
+class PromotionStates(unittest.TestCase):
+    def city(self, src):
+        d = Path(tempfile.mkdtemp())
+        (d / "dispatch").mkdir()
+        (d / "dispatch/promotion.sh").write_text(src)
+        return d
+
+    def test_a_state_promotion_sh_gains_is_known_without_a_doctor_edit(self):
+        # promotion.tsv:607 (2026-12-02): CHECKS-PENDING was written by landing_result and read as a bad row
+        city = self.city('    summary CHECKS-PENDING 8\n[ -n "$sha" ] || die "no sha: pass --sha" NOSHA 2\n'
+                         'summary "${2:-FAILED}" "${3:-1}"\n')
+        states = tp.promo_states(city)
+        self.assertIn("CHECKS-PENDING", states)
+        self.assertIn("NOSHA", states)
+        self.assertIn("QUEUED", states)
+        self.assertNotIn("BOGUS", states)
+        row = ["2026-12-02T19:23:49Z", "CHECKS-PENDING", "9746", SHA, "release/trunk-20261202-1922", "PASS"]
+        check = lambda r: r[1] in states
+        self.assertEqual(tp.ledger_row_findings("promotion.tsv", [row], 6, check, "c"), [])
+
+    def test_a_missing_promotion_sh_keeps_the_listed_states(self):
+        self.assertEqual(tp.promo_states(Path(tempfile.mkdtemp())), tp.PROMO_STATES)
+
+
 class ExecPaths(unittest.TestCase):
     def test_city_and_pack_variables_expand(self):
         o = {"exec": "bash $PACK_DIR/assets/scripts/conflict-sweep.sh", "source": "/c/packs/landing/orders/x.toml"}
