@@ -1,0 +1,6 @@
+interface:
+  display_name: "Be Delusional"
+  short_description: "Design a measurable stretch-goal experiment"
+  default_prompt: "Use $be-delusional to design a small experiment for a bolder improvement."
+policy:
+  allow_implicit_invocation: false
