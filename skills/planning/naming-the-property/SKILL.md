@@ -22,7 +22,7 @@ Pick **at most three** terms per task, and only terms that **change a decision**
 | --- | --- | --- |
 | A user waits on a fetch, a build, a run | Perceived latency | Time to first useful feedback measured apart from total time; progress shows within N ms |
 | A mutation awaits the server before the screen changes | Optimistic UI | The change shows at once; on a forced failure the old state returns with a reason |
-| A page depends on an adapter, stream, image or service that can be down | Graceful degradation | With that dependency failed, the rest stays usable and the missing part says it is unavailable |
+| A page depends on an adapter, stream, poll, image or service that can be down | Graceful degradation | With that dependency failed after a good load, the last good data stays on screen, the stale part says so, and no all-clear line shows |
 | A page or report shows everything at once | Progressive disclosure | The first view holds the one thing the reader acts on; detail opens on an explicit expand |
 | A label reads Details, More, Open, View, Info | Information scent | The label names what it opens ("View failed test output"); a test finds it by that name |
 | A job, session, lane, order or request can sit in a non-final state | Liveness | Under named assumptions, every accepted item ends completed or in an explicit failed state within a bound; kill the worker mid-run and see it fail |
@@ -32,7 +32,7 @@ Pick **at most three** terms per task, and only terms that **change a decision**
 | A real-time input must land near an edge (jump, drag-drop, timed press) | Coyote time | Input within the grace window is accepted; one frame past it is rejected |
 | A moment of contact must read as heavy (hit, slam, landing) | Hitstop, impact frame | The contact frame is distinct; the freeze touches only the participants; reduced motion keeps the frame and drops the freeze |
 
-Game-feel terms need real-time input or contact. A management timer, a toast or a finished job is a different property (often perceived latency); leave the game-feel rows out there.
+Game-feel terms need real-time input or contact. In a non-game UI the one analogue is a gesture's grace window (a flick, a drag slop), a coyote-time check. A management timer, a toast or a finished job is a different property (often perceived latency); leave the game-feel rows out there.
 
 ## Where a check is judged
 
