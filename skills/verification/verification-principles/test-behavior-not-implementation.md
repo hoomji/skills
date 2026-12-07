@@ -16,4 +16,6 @@ The check: before you keep a test, ask whether it would still pass if every func
 
 **The fix:** call the subject inside the test body with one concrete input and assert the literal output or the observable effect, `expect(slugify("Hello, World!")).toBe("hello-world")`. For an absence, assert the presence on the other input in the same test. For a constant, test the mechanism that reads it with one input instead of restating the value. For a mock, assert the payload it received or the state after the call, not that it was called. When no such assertion exists, delete the test.
 
+**Vacuous pass.** A sixth shape passes for a different reason: no case ever reaches the assertion. It sits in a loop, `.forEach`, `.every` or Playwright `locator.all()` over a collection the fixture can leave empty; inside an `if` the fixture never takes; in a `catch` that swallows it; or in a gate that reports PASS on zero tests run. Assert the size first, in the same test (`expect(rows).toHaveLength(3)` before the loop), or seed one case that would fail and watch it go red. A count of zero is the evidence the check never ran, not that the behavior holds.
+
 **Keep** a test of a relation across a table's rows (a key present in two tables, a parent that exists), and a compile-time check in a `*.test-d.ts` file.
