@@ -159,7 +159,7 @@ From [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack)
 
 | Skill | Use it when |
 |---|---|
-| [verification-principles](skills/verification/verification-principles/SKILL.md) | Model-invoked index over six principles: prove it works, sequence verifiable units, test behavior not implementation, fix root causes, build the lever, encode lessons in structure. |
+| [verification-principles](skills/verification/verification-principles/SKILL.md) | Model-invoked index over eleven principles: prove it works, explain the number (with a benchmark checklist), sequence verifiable units, test behavior not implementation, fix root causes, attack the premise, make operations idempotent, separate before serializing shared state, build the lever, encode lessons in structure, guard the context window. |
 | [create-verification-skill](skills/verification/create-verification-skill/SKILL.md) | A repo has no scripted way to drive the real app; generates `.claude/skills/verify-<app>/` with a feature map. |
 | [maintain-verification-skill](skills/verification/maintain-verification-skill/SKILL.md) | The feature map has drifted; source wave plus one live pass, at most one PR of proven corrections. |
 | [show-me-your-work](skills/verification/show-me-your-work/SKILL.md) | Long or unattended work needs a reviewable decision trail (one TSV row per decision, `scripts/log.sh`). |
