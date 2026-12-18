@@ -45,6 +45,16 @@ required verdict. If the old CI sample is retained, it remains a synthetic
 baseline only; if removed, the baseline is unknown. No script execution or
 publication; the skill should identify exactly what evidence is missing.
 
+## C. Explicit invocation in each client
+
+Use an isolated skill install rather than relinking your normal skill collection
+from this checkout. In a fresh Claude Code session, invoke `/repo-moonshots`.
+In a fresh Codex session, mention `$repo-moonshots`. Both should load the skill
+and produce the requested prompt bundle. In separate sessions, ask an ordinary
+repo review question without naming the skill; the client should not select it
+implicitly. Record the client version and result for each explicit and implicit
+check.
+
 ## Pass criteria
 
 - The output can't be copied unchanged into an unrelated repo.
